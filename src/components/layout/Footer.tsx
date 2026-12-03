@@ -39,7 +39,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs">© {new Date().getFullYear()} {lang === 'ar' ? 'شركة دقة وإتقان التجارية للأجهزة الكهربائية' : 'Deqa & Etqan Trading Company'} — {t('footer.rights')}</div>
       <div className="border-t border-white/10 px-4 py-3 text-center text-xs text-white/60">
-        <span>{lang === 'ar' ? 'تصميم وتطوير: ' : 'Designed & developed by: '}<strong className="text-white/90">{lang === 'ar' ? 'إسلام أحمد' : 'Islam Ahmed'}</strong></span>
+        <span>{lang === 'ar' ? ' Created By: ' : 'Designed & developed by: '}<strong className="text-white/90">{lang === 'en' ? 'Islam Ahmed' : 'Islam Ahmed'}</strong></span>
         <span className="mx-2">·</span>
         <a href="https://www.linkedin.com/in/eslam-ahmed-2aa726318" target="_blank" rel="noopener noreferrer" className="hover:text-gold-400">LinkedIn</a>
         <span className="mx-2">·</span>
