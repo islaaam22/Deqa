@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { useCart } from '@/services/cart'
 import { useTranslation } from 'react-i18next'
 import { formatPrice } from '@/utils/format'
 import type { OrderResult } from '@/services/orders'
@@ -11,6 +13,9 @@ export default function OrderConfirmation() {
   const lang = i18n.language
   const st = useLocation().state as { order?: OrderResult; name?: string; phone?: string; address?: string } | null
   const o = st?.order
+  const cart = useCart()
+  // Safety net: an order was just placed, so the cart must be empty (also removes the saved copy for signed-in users).
+  useEffect(() => { if (o) cart.clear() }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const tr = (k: string) => (STATUS[k] ? STATUS[k][lang === 'ar' ? 0 : 1] : k)
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">

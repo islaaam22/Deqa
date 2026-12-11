@@ -1,30 +1,44 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MapPin, Snowflake, Refrigerator, Tv, WashingMachine, Microwave, CookingPot, Zap, Phone, MessageCircle, type LucideIcon } from 'lucide-react'
 import { BannerSlide } from '@/components/ui/BannerSlide'
 import { ScrollRow } from '@/components/ui/ScrollRow'
 import { Stars } from '@/components/ui/Stars'
-import { useLatestReviews, useSiteRating, useHomeSections, useBanners, useBranches, useCategories, useDelivery, useInstallation, useProducts, useWarranty } from '@/hooks/useQueries'
+import { useSettings, useLatestReviews, useSiteRating, useHomeSections, useBanners, useBranches, useCategories, useDelivery, useInstallation, useProducts, useWarranty } from '@/hooks/useQueries'
 import { ProductCard } from '@/components/ui/ProductCard'
 import { Empty, ErrorState, Loading } from '@/components/ui/States'
 import { pick, formatPrice } from '@/utils/format'
-import { telLink } from '@/utils/phone'
+import { telLink, whatsappLink } from '@/utils/phone'
 import type { ProductQuery } from '@/services/catalog'
 
-function Section({ title, to, children, sale }: { title: string; to?: string; children: React.ReactNode; sale?: boolean }) {
-  const { t } = useTranslation()
-  const body = (
-    <section className="mx-auto max-w-7xl px-4 pt-12">
-      <div className="mb-5 flex items-end justify-between">
-        <h2 className={`flex items-center gap-2 text-2xl font-bold ${sale ? 'text-sale' : 'text-navy-800'}`}>{sale && <span className="rounded bg-sale px-2 py-0.5 text-sm text-white">%</span>}{title}</h2>
-        {to && <Link to={to} className="text-sm font-medium text-gold-600 hover:underline">{t('common.viewAll')}</Link>}
-      </div>
-      {children}
-    </section>
-  )
-  return sale ? <div className="mt-12 border-y border-sale/20 bg-sale-50 pb-10">{body}</div> : body
+type Tone = 'white' | 'gray' | 'navy' | 'sale'
+const TONES: Record<Tone, string> = {
+  white: '',
+  gray: 'bg-surface',
+  navy: 'bg-gradient-to-b from-navy-50 to-white',
+  sale: 'border-y border-sale/20 bg-sale-50',
 }
+function Section({ title, to, children, sale, tone = 'white' }: { title: string; to?: string; children: React.ReactNode; sale?: boolean; tone?: Tone }) {
+  const { t } = useTranslation()
+  const t2: Tone = sale ? 'sale' : tone
+  return (
+    <div className={`mt-12 pb-12 pt-2 ${TONES[t2]}`}>
+      <section className="mx-auto max-w-7xl px-4 pt-8">
+        <div className="mb-6 flex items-end justify-between">
+          <div>
+            <h2 className={`flex items-center gap-2 text-2xl font-bold ${sale ? 'text-sale' : 'text-navy-800'}`}>{sale && <span className="rounded bg-sale px-2 py-0.5 text-sm text-white">%</span>}{title}</h2>
+            <div className={`mt-2 h-1 w-14 rounded ${sale ? 'bg-sale' : 'bg-gold-500'}`} />
+          </div>
+          {to && <Link to={to} className="rounded-full border border-gold-500 px-4 py-1.5 text-sm font-medium text-gold-600 transition hover:bg-gold-500 hover:text-white">{t('common.viewAll')}</Link>}
+        </div>
+        {children}
+      </section>
+    </div>
+  )
+}
+
+const CAT_ICON: Record<string, LucideIcon> = { 'air-conditioners': Snowflake, refrigerators: Refrigerator, 'tvs-screens': Tv, 'washing-machines': WashingMachine, 'ovens-microwaves': Microwave, 'small-appliances': CookingPot, 'vacuum-cleaners': Zap }
 
 function ProductRow({ query, to }: { query: ProductQuery; to?: string }) {
   const { t } = useTranslation()
@@ -73,13 +87,13 @@ export default function Home() {
       <HeroSlider />
 
       {!!why?.length && (
-        <section className="mx-auto max-w-7xl px-4 pt-10" aria-label={t('home.why')}>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700" aria-label={t('home.why')}>
+          <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
             {why.map((w) => (
-              <div key={w.id} className="rounded-xl border border-line bg-surface p-5 text-center">
+              <div key={w.id} className="rounded-xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition hover:-translate-y-1 hover:border-gold-500/60">
                 <div className="mx-auto mb-3 h-1 w-10 rounded bg-gold-500" />
-                <h3 className="font-bold text-navy-800">{pick(w as any, 'title', lang)}</h3>
-                {pick(w as any, 'body', lang) && <p className="mt-2 text-sm text-ink/70">{pick(w as any, 'body', lang)}</p>}
+                <h3 className="font-bold text-white">{pick(w as any, 'title', lang)}</h3>
+                {pick(w as any, 'body', lang) && <p className="mt-2 text-sm text-white/70">{pick(w as any, 'body', lang)}</p>}
               </div>
             ))}
           </div>
@@ -88,22 +102,28 @@ export default function Home() {
 
       <Section title={t('home.categories')}>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {cats?.filter((c) => !c.parent_id).map((c) => (
-            <Link key={c.id} to={`/products?category=${c.slug}`} className="group rounded-xl border border-line bg-surface p-5 text-center font-semibold text-navy-800 transition duration-300 hover:-translate-y-1 hover:border-gold-500 hover:bg-white hover:shadow-lg">
-              {c.image_url && <img src={c.image_url} alt="" loading="lazy" className="mx-auto mb-3 h-20 object-contain" />}
-              {pick(c as any, 'name', lang)}
-            </Link>
-          ))}
+          {cats?.filter((c) => !c.parent_id).map((c) => {
+            const Icon = CAT_ICON[c.slug] ?? Zap
+            return (
+              <Link key={c.id} to={`/products?category=${c.slug}`} className="group relative overflow-hidden rounded-2xl border border-line bg-white p-5 text-center font-semibold text-navy-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-500 hover:shadow-xl">
+                <span className="absolute inset-x-0 top-0 h-1 origin-center scale-x-0 bg-gold-500 transition duration-300 group-hover:scale-x-100" />
+                {c.image_url
+                  ? <img src={c.image_url} alt="" loading="lazy" className="mx-auto mb-3 h-20 object-contain" />
+                  : <span className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-navy-50 text-navy-800 transition group-hover:bg-navy-800 group-hover:text-gold-400"><Icon size={30} strokeWidth={1.6} /></span>}
+                {pick(c as any, 'name', lang)}
+              </Link>
+            )
+          })}
         </div>
       </Section>
 
       <Section title={t('home.featured')} to="/products?featured=1"><ProductRow query={{ featured: true }} /></Section>
-      <Section title={t('home.bestSellers')} to="/products?sort=popular"><ProductRow query={{ sort: 'popular' }} /></Section>
+      <Section tone="gray" title={t('home.bestSellers')} to="/products?sort=popular"><ProductRow query={{ sort: 'popular' }} /></Section>
       <Section title={t('home.newArrivals')} to="/products?sort=newest"><ProductRow query={{ sort: 'newest' }} /></Section>
       <Section sale title={t('home.offers')} to="/products?discounted=1"><ProductRow query={{ onlyDiscounted: true }} /></Section>
-      <Section title={t('home.acSection')} to="/products?category=air-conditioners"><ProductRow query={{ categorySlug: 'air-conditioners' }} /></Section>
+      <Section tone="navy" title={t('home.acSection')} to="/products?category=air-conditioners"><ProductRow query={{ categorySlug: 'air-conditioners' }} /></Section>
 
-      <Section title={`${t('home.delivery')} · ${t('home.installation')} · ${t('home.warranty')}`}>
+      <Section tone="gray" title={`${t('home.delivery')} · ${t('home.installation')} · ${t('home.warranty')}`}>
         <div className="grid gap-4 md:grid-cols-3">
           <InfoCard title={t('home.delivery')}>
             {delivery?.length ? delivery.map((d) => (
@@ -133,6 +153,8 @@ export default function Home() {
         </Section>
       )}
 
+      <ContactBand />
+
       <Section title={t('home.branches')}>
         <div className="grid gap-4 md:grid-cols-2">
           {branches?.map((b) => (
@@ -150,6 +172,26 @@ export default function Home() {
         </div>
       </Section>
     </>
+  )
+}
+function ContactBand() {
+  const { i18n } = useTranslation(); const ar = i18n.language === 'ar'
+  const { data: st } = useSettings()
+  const phone = (st?.phone_numbers as string[] | undefined)?.[0]
+  if (!phone) return null
+  return (
+    <div className="mt-12 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 py-10 text-center md:flex-row md:justify-between md:text-start">
+        <div>
+          <h2 className="text-2xl font-bold text-white">{ar ? 'تحتاج مساعدة في اختيار جهازك؟' : 'Need help choosing your appliance?'}</h2>
+          <p className="mt-2 text-white/75">{ar ? 'تواصل معنا بالاتصال أو واتساب.' : 'Reach us by phone or WhatsApp.'}</p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-3">
+          <a href={telLink(phone)} dir="ltr" className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 font-semibold text-navy-900 transition hover:bg-gold-400"><Phone size={18} />{phone}</a>
+          <a href={whatsappLink(phone)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-white transition hover:brightness-110"><MessageCircle size={18} />{ar ? 'واتساب' : 'WhatsApp'}</a>
+        </div>
+      </div>
+    </div>
   )
 }
 const InfoCard = ({ title, children }: { title: string; children: React.ReactNode }) => (
