@@ -21,17 +21,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>(readLocal)
   const cartId = useRef<string | null>(null)
   const uid = user?.id
+  const loadedFor = useRef<string | null>(null)
+  const hadUser = useRef(false)
 
   // On login: load the DB cart, merge the guest cart into it, persist, then clear local.
   useEffect(() => {
     if (loading) return
-    if (!uid) { cartId.current = null; return }
+    if (!uid) {
+      cartId.current = null; loadedFor.current = null
+      if (hadUser.current) { hadUser.current = false; setLines([]) } // logged out: never leave the previous user's cart on screen
+      return
+    }
+    hadUser.current = true
+    if (loadedFor.current === uid) return // already loaded for this user: don't re-merge (would bring back cleared items)
     let cancelled = false
     ;(async () => {
       let { data: cart } = await supabase.from('carts').select('id').eq('user_id', uid).maybeSingle()
       if (!cart) { const r = await supabase.from('carts').insert({ user_id: uid }).select('id').single(); cart = r.data }
       if (!cart || cancelled) return
-      cartId.current = cart.id
+      cartId.current = cart.id; loadedFor.current = uid
       const { data: dbItems } = await supabase.from('cart_items').select('product_id,variant_id,quantity').eq('cart_id', cart.id)
       const merged = new Map<string, CartLine>()
       for (const l of [...(dbItems ?? []), ...readLocal()]) {
@@ -77,11 +85,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     },
     remove: (pid, vid) => { commit(lines.filter((x) => !same(x, pid, vid))); if (cartId.current) void dbRemove(cartId.current, pid, vid) },
     clear: () => {
-      const cid = cartId.current
-      commit([])
-      if (cid) void supabase.from('cart_items').delete().eq('cart_id', cid)
+      commit([]); writeLocal([])
+      void (async () => {
+        let cid = cartId.current
+        if (!cid && uid) { const { data } = await supabase.from('carts').select('id').eq('user_id', uid).maybeSingle(); cid = data?.id ?? null }
+        if (cid) await supabase.from('cart_items').delete().eq('cart_id', cid)
+      })()
     },
-  }), [lines, commit])
+  }), [lines, commit, uid])
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>
 }
