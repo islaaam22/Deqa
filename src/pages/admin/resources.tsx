@@ -19,7 +19,7 @@ export const banners: CrudConfig = { table: 'banners', title: 'البنرات', 
   { key: 'overlay_opacity', label: 'شفافية الطبقة (0 إلى 90)', type: 'number', hint: '0 = بدون طبقة، 35 = خفيفة، 60 = قوية' },
   { key: 'button_bg', label: 'لون الزر', type: 'color' }, { key: 'button_text_color', label: 'لون نص الزر', type: 'color' },
   { key: 'text_align', label: 'موضع النص', type: 'select', options: [['start', 'بداية السطر (يمين في العربية)'], ['center', 'وسط'], ['end', 'نهاية السطر (يسار في العربية)']] },
-  { key: 'placement', label: 'الموضع', type: 'select', options: [['hero', 'البنر الرئيسي'], ['ac_section', 'قسم المكيفات'], ['promo_strip', 'شريط ترويجي']], list: true },
+  { key: 'placement', label: 'الموضع', type: 'select', options: [['hero', 'البنر الرئيسي (أعلى الصفحة الرئيسية)'], ['promo_strip', 'بنر بين الأقسام (الصفحة الرئيسية)'], ['ac_section', 'غير مستخدم']], list: true },
   { key: 'starts_at', label: 'بداية الحملة', type: 'datetime' }, { key: 'ends_at', label: 'نهاية الحملة', type: 'datetime' }, sort, active] }
 export const branches: CrudConfig = { table: 'branches', title: 'الفروع', order: 'sort_order', defaults: { is_active: true, sort_order: 0 }, fields: [
   t('name_ar', 'الاسم (عربي)', { required: true, list: true }), t('name_en', 'الاسم (إنجليزي)', { required: true }), t('address_ar', 'العنوان (عربي)', { required: true, list: true }), t('address_en', 'العنوان (إنجليزي)'),
@@ -49,8 +49,8 @@ export const reviews: CrudConfig = { table: 'product_reviews', title: 'التق�
   t('reviewer_name', 'العميل', { list: true, readOnlyOnEdit: true }), { key: 'rating', label: 'التقييم', type: 'number', list: true, readOnlyOnEdit: true }, { key: 'comment', label: 'التعليق', type: 'textarea', list: true, readOnlyOnEdit: true },
   { key: 'status', label: 'الحالة', type: 'select', options: [['pending', 'بانتظار المراجعة'], ['published', 'منشور'], ['hidden', 'مخفي']], list: true, required: true }] }
 
-export const homepage: CrudConfig = { table: 'homepage_sections', title: 'أقسام الصفحة الرئيسية («لماذا تختارنا»)', order: 'sort_order', defaults: { is_active: true, sort_order: 0, section_key: 'why_' }, canDelete: true, fields: [
-  t('section_key', 'المعرّف', { required: true, readOnlyOnEdit: true, hint: 'يظهر القسم في «لماذا تختارنا» إذا بدأ المعرّف بـ why_ (مثال: why_5)' }),
+export const homepage: CrudConfig = { table: 'homepage_sections', title: 'أقسام الصفحة الرئيسية (لماذا تختارنا + الشريط المتحرك)', order: 'sort_order', defaults: { is_active: true, sort_order: 0, section_key: 'why_' }, canDelete: true, fields: [
+  t('section_key', 'المعرّف', { required: true, readOnlyOnEdit: true, hint: 'why_ مثل why_5 = بطاقة في «لماذا تختارنا». ticker_ مثل ticker_5 = رسالة في الشريط المتحرك تحت البنر (العنوان = الرسالة، والوصف = كلمة صغيرة قبلها مثل: عروض)' }),
   t('title_ar', 'العنوان (عربي)', { required: true, list: true }), t('title_en', 'العنوان (إنجليزي)', { list: true }),
   { key: 'body_ar', label: 'الوصف (عربي)', type: 'textarea', hint: 'اكتب فقط ما يعتمده المالك؛ لا تضف وعوداً غير مؤكدة' }, { key: 'body_en', label: 'الوصف (إنجليزي)', type: 'textarea' }, sort, active] }
 const wrap = (cfg: CrudConfig) => () => <Crud cfg={cfg} />
