@@ -17,7 +17,7 @@ import { SA_PHONE_REGEX } from '@/utils/phone'
 import { formatDate, formatPrice } from '@/utils/format'
 
 const field = 'w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-navy-800'
-const btn = 'rounded-lg bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-700 disabled:opacity-60'
+const btn = 'btn-primary px-5 py-2.5 text-sm'
 const ST: Record<string, [string, string]> = {
   pending: ['قيد المراجعة', 'Pending'], confirmed: ['مؤكد', 'Confirmed'], processing: ['قيد التجهيز', 'Processing'], shipped: ['تم الشحن', 'Shipped'],
   delivered: ['تم التسليم', 'Delivered'], completed: ['مكتمل', 'Completed'], cancelled: ['ملغي', 'Cancelled'],
@@ -156,7 +156,7 @@ export default function Account() {
     <div className="mx-auto max-w-5xl px-4 py-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-bold text-navy-800">{t('common.account')}</h1>
         <div className="flex items-center gap-4 text-sm">{isAdmin && <Link to="/admin" className="font-medium text-gold-600 hover:underline">{ar ? 'لوحة الإدارة' : 'Admin dashboard'}</Link>}
-          <button onClick={() => supabase.auth.signOut()} className="rounded-lg border border-navy-800 px-4 py-2 font-medium text-navy-800 hover:bg-navy-50">{t('common.logout')}</button></div></div>
+          <button onClick={() => supabase.auth.signOut()} className="btn-outline px-4 py-2 text-sm">{t('common.logout')}</button></div></div>
       <nav className="mb-6 flex gap-5 overflow-x-auto border-b border-line text-sm">{tabs.map(([to, l]) => <NavLink key={to} to={`/account/${to}`.replace(/\/$/, '')} end className={({ isActive }) => `whitespace-nowrap pb-2 ${isActive ? 'border-b-2 border-gold-500 font-semibold text-navy-800' : 'text-ink/70'}`}>{l}</NavLink>)}</nav>
       <Routes><Route index element={<Profile />} /><Route path="orders" element={<Orders />} /><Route path="orders/:number" element={<OrderDetail />} /><Route path="addresses" element={<Addresses />} /><Route path="wishlist" element={<Wishlist />} /></Routes>
     </div>

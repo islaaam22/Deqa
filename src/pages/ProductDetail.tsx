@@ -71,7 +71,7 @@ export default function ProductDetail() {
               <span className="w-10 text-center" aria-live="polite">{qty}</span>
               <button onClick={() => setQty((q) => Math.min(Math.max(stock, 1), q + 1))} aria-label="+" className="h-10 w-10">+</button>
             </div>
-            <button disabled={stock <= 0} onClick={add} className="rounded-lg bg-navy-800 px-6 py-3 font-semibold text-white hover:bg-navy-700 disabled:cursor-not-allowed disabled:opacity-50">{added ? '✓' : t('common.addToCart')}</button>
+            <button disabled={stock <= 0} onClick={add} className="btn-primary px-8 py-3">{added ? '✓' : t('common.addToCart')}</button>
             <button disabled={stock <= 0} onClick={() => { cart.add({ product_id: p.id, variant_id: null, quantity: qty }); nav('/checkout') }} className="rounded-lg border border-gold-500 px-6 py-3 font-semibold text-navy-800 hover:bg-gold-100 disabled:opacity-50">{lang === 'ar' ? 'اشترِ الآن' : 'Buy now'}</button>
           </div>
           {wa && <a href={whatsappLink(wa, `${lang === 'ar' ? 'استفسار عن المنتج' : 'Inquiry about'}: ${name} (${p.sku})`)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-medium text-[#128C7E] hover:underline">{lang === 'ar' ? 'استفسر عبر واتساب' : 'Ask on WhatsApp'}</a>}

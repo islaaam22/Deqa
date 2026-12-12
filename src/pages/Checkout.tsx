@@ -125,7 +125,7 @@ export default function Checkout() {
 
         {serverErr && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{serverErr}</p>}
         <button disabled={isSubmitting || !pay || (!zoneId && !pickupAllowed) || !!(qErr && qCode !== 'invalid_coupon' && qCode !== 'coupon_min_not_met')}
-          className="w-full rounded-lg bg-navy-800 py-3.5 font-semibold text-white hover:bg-navy-700 disabled:cursor-not-allowed disabled:opacity-50">{isSubmitting ? t('common.loading') : (lang === 'ar' ? 'تأكيد الطلب' : 'Place order')}</button>
+          className="btn-primary w-full py-3.5 text-base">{isSubmitting ? t('common.loading') : (lang === 'ar' ? 'تأكيد الطلب' : 'Place order')}</button>
         {(!zoneId && !pickupAllowed) && <p className="text-xs text-red-700">{lang === 'ar' ? 'اختر خيار التوصيل لإتمام الطلب.' : 'Choose a delivery option to place the order.'}</p>}
         {!pay && <p className="text-xs text-red-700">{lang === 'ar' ? 'اختر طريقة الدفع لإتمام الطلب.' : 'Choose a payment method to place the order.'}</p>}
       </form>

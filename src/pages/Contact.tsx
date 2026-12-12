@@ -33,7 +33,7 @@ export default function Contact() {
           <div><label className="mb-1 block text-sm">{t('auth.email')}</label><input dir="ltr" className={f} {...register('email')} /><E k="email" /></div></div>
         <div><label className="mb-1 block text-sm">{ar ? 'رسالتك' : 'Message'}<span className="text-red-600" aria-hidden="true"> *</span></label><textarea rows={5} className={f} {...register('message')} /><E k="message" /></div>
         {err && <p role="alert" className="text-sm text-red-700">{t('common.error')}</p>}{done && <p role="status" className="text-sm text-emerald-700">{ar ? 'تم إرسال رسالتك' : 'Message sent'}</p>}
-        <button disabled={isSubmitting} className="rounded-lg bg-navy-800 px-6 py-3 text-sm font-semibold text-white hover:bg-navy-700 disabled:opacity-60">{ar ? 'إرسال' : 'Send'}</button>
+        <button disabled={isSubmitting} className="btn-primary px-6 py-3 text-sm">{ar ? 'إرسال' : 'Send'}</button>
       </form>
     </div>
   )

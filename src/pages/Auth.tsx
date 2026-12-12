@@ -59,7 +59,7 @@ export default function Auth({ mode }: { mode: Mode }) {
         {mode !== 'forgot' && <div><label className="mb-1 block text-sm">{t('auth.password')}<span className="text-red-600" aria-hidden="true"> *</span></label><input dir="ltr" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} className={field} {...register('password')} /><Err k="password" /></div>}
         {err && <p role="alert" className="text-sm text-red-700">{err}</p>}
         {msg && <p role="status" className="text-sm text-emerald-700">{msg}</p>}
-        <button disabled={isSubmitting} className="w-full rounded-lg bg-navy-800 py-3 font-semibold text-white hover:bg-navy-700 disabled:opacity-60">{mode === 'forgot' ? t('auth.sendReset') : title}</button>
+        <button disabled={isSubmitting} className="btn-primary w-full py-3">{mode === 'forgot' ? t('auth.sendReset') : title}</button>
       </form>
       <div className="mt-5 space-y-2 text-center text-sm">
         {mode === 'login' && <><Link to="/forgot-password" className="text-gold-600 hover:underline">{t('auth.forgot')}</Link><p>{t('auth.noAccount')} <Link to="/register" className="font-medium text-navy-800 hover:underline">{t('common.register')}</Link></p></>}
