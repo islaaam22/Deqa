@@ -96,3 +96,10 @@ export const getProductReviews = (productId: string) =>
   run<PublicReview[]>(supabase.from('product_reviews').select('id,reviewer_name,rating,comment,created_at').eq('product_id', productId).eq('status', 'published').order('created_at', { ascending: false }).limit(50))
 export const getLatestReviews = () =>
   run<PublicReview[]>(supabase.from('product_reviews').select('id,reviewer_name,rating,comment,created_at,products(name_ar,name_en,slug)').eq('status', 'published').order('created_at', { ascending: false }).limit(6) as any)
+
+// Slug + main photo for the products in the cart (prices still come only from the server quote).
+export async function getCartProducts(ids: string[]): Promise<Record<string, { slug: string; image: string | null }>> {
+  if (!ids.length) return {}
+  const rows = await run<any[]>(supabase.from('products').select('id,slug,product_images(url,is_primary,sort_order)').in('id', ids).eq('is_active', true))
+  return Object.fromEntries(rows.map((r) => [r.id, { slug: r.slug, image: primaryImage(r) }]))
+}
