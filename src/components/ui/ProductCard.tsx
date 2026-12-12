@@ -41,7 +41,38 @@ export function ProductCard({ p }: { p: ProductListItem }) {
         </div>
         <div className="min-h-[1.25rem]">{onSale && <span className="inline-block rounded bg-sale-50 px-2 py-0.5 text-xs font-semibold text-sale">{lang === 'ar' ? `وفّر ${formatPrice(saved, lang)}` : `Save ${formatPrice(saved, lang)}`}</span>}</div>
         <span className={`text-xs ${stock > 0 ? 'text-emerald-700' : 'text-red-700'}`}>{stock <= 0 ? t('common.outOfStock') : stock <= 5 ? t('common.lowStock') : t('common.inStock')}</span>
-        <button type="button" disabled={stock <= 0} onClick={() => cart.add({ product_id: p.id, variant_id: null, quantity: 1 })} className={`mt-2 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-white transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 bg-navy-800 hover:bg-navy-700`}><ShoppingCart size={16} />{t('common.addToCart')}</button>
+        <button type="button" disabled={stock <= 0} onClick={() => cart.add({ product_id: p.id, variant_id: null, quantity: 1 })} className="btn-primary btn-sm mt-2 w-full"><ShoppingCart size={16} />{t('common.addToCart')}</button>
+      </div>
+    </article>
+  )
+}
+
+// Compact horizontal card (image beside the details) — used for "New arrivals" so it doesn't look like the other rows.
+export function ProductCardCompact({ p }: { p: ProductListItem }) {
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language
+  const img = primaryImage(p); const stock = stockOf(p); const pct = discountPercent(p); const onSale = pct > 0
+  const cart = useCart()
+  const brand = p.brands ? pick(p.brands as any, 'name', lang) : ''
+  return (
+    <article className={`group relative flex gap-4 overflow-hidden rounded-2xl border border-line bg-white p-3 transition duration-300 hover:border-gold-500 hover:shadow-lg ${stock <= 0 ? 'opacity-75' : ''}`}>
+      <Link to={`/products/${p.slug}`} className="relative block h-28 w-28 flex-none overflow-hidden rounded-xl bg-surface sm:h-32 sm:w-32">
+        {img ? <img src={img} alt={pick(p as any, 'name', lang)} loading="lazy" className="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-110" /> : null}
+        <span className="absolute start-1 top-1 rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-extrabold text-navy-900">{lang === 'ar' ? 'جديد' : 'NEW'}</span>
+        {onSale && <span className="absolute inset-x-0 bottom-0 bg-sale py-0.5 text-center text-[10px] font-bold text-white">{lang === 'ar' ? `خصم ${pct}%` : `${pct}% OFF`}</span>}
+      </Link>
+      <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
+        <div>
+          {brand && <span className="text-xs text-ink/60">{brand}</span>}
+          <Link to={`/products/${p.slug}`} className="line-clamp-2 text-sm font-semibold text-navy-800 transition group-hover:text-gold-600">{pick(p as any, 'name', lang)}</Link>
+        </div>
+        <div className="flex items-end justify-between gap-2">
+          <div>
+            <div className="text-base font-bold text-navy-800">{formatPrice(p.discount_price ?? p.price, lang)}</div>
+            {onSale && <div className="text-xs text-ink/50 line-through">{formatPrice(p.price, lang)}</div>}
+          </div>
+          <button type="button" disabled={stock <= 0} onClick={() => cart.add({ product_id: p.id, variant_id: null, quantity: 1 })} aria-label={t('common.addToCart')} className="btn-primary grid h-10 w-10 flex-none place-items-center !p-0"><ShoppingCart size={17} /></button>
+        </div>
       </div>
     </article>
   )
