@@ -111,21 +111,8 @@ export default function Home() {
       <Hero />
       <Ticker />
 
-      <Section tone="sale" title={t('home.offers')} to="/products?discounted=1"><ProductRow variant="grid" query={{ onlyDiscounted: true }} /></Section>
 
-      {!!why?.length && (
-        <section className="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700" aria-label={t('home.why')}>
-          <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
-            {why.map((w) => (
-              <div key={w.id} className="rounded-xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition hover:-translate-y-1 hover:border-gold-500/60">
-                <div className="mx-auto mb-3 h-1 w-10 rounded bg-gold-500" />
-                <h3 className="font-bold text-white">{pick(w as any, 'title', lang)}</h3>
-                {pick(w as any, 'body', lang) && <p className="mt-2 text-sm text-white/70">{pick(w as any, 'body', lang)}</p>}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+
 
       <Section title={t('home.categories')}>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -143,6 +130,22 @@ export default function Home() {
           })}
         </div>
       </Section>
+
+      {!!why?.length && (
+        <section className="bg-gradient-to-br from-navy-800 to-gold-400" aria-label={t('home.why')}>
+          <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+            {why.map((w) => (
+              <div key={w.id} className="rounded-xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition hover:-translate-y-1 hover:border-gold-500/60">
+                <div className="mx-auto mb-3 h-1 w-10 rounded bg-gold-500" />
+                <h3 className="font-bold text-white">{pick(w as any, 'title', lang)}</h3>
+                {pick(w as any, 'body', lang) && <p className="mt-2 text-sm text-white/70">{pick(w as any, 'body', lang)}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      <Section tone="sale" title={t('home.offers')} to="/products?discounted=1"><ProductRow variant="grid" query={{ onlyDiscounted: true }} /></Section>
+
 
       <Section title={t('home.featured')} to="/products?featured=1"><ProductRow variant="row" query={{ featured: true }} /></Section>
       <Section tone="gray" title={t('home.bestSellers')} to="/products?sort=popular"><ProductRow variant="ranked" query={{ sort: 'popular' }} /></Section>

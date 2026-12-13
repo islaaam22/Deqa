@@ -49,7 +49,7 @@ export default function About() {
       )}
 
       {!!why?.length && (
-        <section className="mt-14 bg-surface py-12">
+        <section className="mt-14 bg-gradient-to-br from-navy-900 to-gold-400 py-12">
           <div className="mx-auto max-w-5xl px-4">
             <Head>{ar ? 'لماذا دقة وإتقان' : 'Why Deqa & Etqan'}</Head>
             <div className="grid gap-4 sm:grid-cols-2">
